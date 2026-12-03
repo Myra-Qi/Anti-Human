@@ -14,4 +14,12 @@ public class AntiHuman {
             runPrompt();
         }
     }
+
+    private static void runFile(String path) throws IOException {
+        // TODO: Read and execute a source file.
+    }
+
+    private static void runPrompt() throws IOException {
+        // TODO: Start the interactive prompt.
+    }
 }

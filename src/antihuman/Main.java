@@ -1,6 +1,8 @@
 package antihuman;
 
 import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 
 public class AntiHuman {
 
@@ -19,7 +21,17 @@ public class AntiHuman {
         // TODO: Read and execute a source file.
     }
 
-    private static void runPrompt() throws IOException {
-        // TODO: Start the interactive prompt.
+private static void runPrompt() throws IOException {
+    InputStreamReader input = new InputStreamReader(System.in);
+    BufferedReader reader = new BufferedReader(input);
+    while (true) {
+        System.out.print("ah> ");
+
+        String line = reader.readLine();
+
+        if (line == null) break;
+
+        System.out.println("You entered: " + line);
     }
+}
 }

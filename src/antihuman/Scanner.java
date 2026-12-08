@@ -30,6 +30,12 @@ List<Token> scanTokens() {
         return current >= source.length();
     }
 
+
+    private char advance() {
+    return source.charAt(current++);
+}
+
+
     private void scanToken() {
         // TODO: Recognize individual characters and create tokens.
     }

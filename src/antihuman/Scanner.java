@@ -36,6 +36,13 @@ List<Token> scanTokens() {
 }
 
 
+    private char peek() {
+    if (isAtEnd()) return '\0';
+    return source.charAt(current);
+}
+
+
+
     private void scanToken() {
         // TODO: Recognize individual characters and create tokens.
     }

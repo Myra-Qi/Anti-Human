@@ -67,3 +67,50 @@ List<Token> scanTokens() {
     String text = source.substring(start, current);
     tokens.add(new Token(type, text, null, line));
 }
+
+    private void scanToken() {
+    char c = advance();
+
+    switch (c) {
+        case '(':
+            addToken(TokenType.LEFT_PAREN);
+            break;
+        case ')':
+            addToken(TokenType.RIGHT_PAREN);
+            break;
+        case '{':
+            addToken(TokenType.LEFT_BRACE);
+            break;
+        case '}':
+            addToken(TokenType.RIGHT_BRACE);
+            break;
+        case ';':
+            addToken(TokenType.SEMICOLON);
+            break;
+        case '+':
+            addToken(TokenType.PLUS);
+            break;
+        case '-':
+            addToken(TokenType.MINUS);
+            break;
+        case '*':
+            addToken(TokenType.STAR);
+            break;
+        case '/':
+            addToken(TokenType.SLASH);
+            break;
+        case '%':
+            addToken(TokenType.PERCENT);
+            break;
+        case ' ':
+        case '\r':
+        case '\t':
+            break;
+        case '\n':
+            line++;
+            break;
+        default:
+            System.out.println("Unexpected character: " + c);
+            break;
+    }
+}

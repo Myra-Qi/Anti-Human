@@ -118,3 +118,11 @@ List<Token> scanTokens() {
     private boolean isDigit(char c) {
     return c >= '0' && c <= '9';
 }
+
+private void number() {
+    while (isDigit(peek())) {
+        advance();
+    }
+
+    addToken(TokenType.NUMBER);
+}

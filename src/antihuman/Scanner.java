@@ -56,13 +56,6 @@ List<Token> scanTokens() {
     return true;
 }
 
-
-
-    private void scanToken() {
-        // TODO: Recognize individual characters and create tokens.
-    }
-}
-
     private void addToken(TokenType type) {
     String text = source.substring(start, current);
     tokens.add(new Token(type, text, null, line));
@@ -125,4 +118,5 @@ private void number() {
     }
 
     addToken(TokenType.NUMBER);
+}
 }

@@ -102,9 +102,14 @@ List<Token> scanTokens() {
         case '\n':
             line++;
             break;
+            
         default:
-            System.out.println("Unexpected character: " + c);
-            break;
+    if (isDigit(c)) {
+        number();
+    } else {
+        System.out.println("Unexpected character: " + c);
+    }
+    break;
     }
 }
 

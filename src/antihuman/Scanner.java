@@ -122,13 +122,13 @@ private void number() {
         advance();
     }
 
-    if (peek() == '.' && isDigit(peekNext)){
-        advance();
+    if (peek() == '.' && isDigit(peekNext())) {
+    advance();
 
-        while (isDigit(peek())) {
-            advance();
-        }
+    while (isDigit(peek())) {
+        advance();
     }
+}
     addToken(TokenType.NUMBER);
 }
 

@@ -138,4 +138,13 @@ private boolean isAlpha(char c) {
         || (c >= 'A' && c <= 'Z')
         || c == '_';
 }
+
+private void identifier() {
+    while (isAlpha(peek()) || isDigit(peek())) {
+        advance();
+    }
+
+    addToken(TokenType.IDENTIFIER);
+}
+
 }

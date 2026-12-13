@@ -3,6 +3,7 @@ package antihuman;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
+import java.util.List;
 
 public class AntiHuman {
 
@@ -31,7 +32,12 @@ private static void runPrompt() throws IOException {
 
         if (line == null) break;
 
-        System.out.println("You entered: " + line);
+        Scanner scanner = new Scanner(line);
+        List<Token> tokens = scanner.scanTokens();
+
+        for (Token token : tokens) {
+           System.out.println(token);
+}
     }
 }
 }

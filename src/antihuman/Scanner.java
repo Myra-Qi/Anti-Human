@@ -103,14 +103,15 @@ List<Token> scanTokens() {
             line++;
             break;
             
-        default:
+    default:
     if (isDigit(c)) {
         number();
+    } else if (isAlpha(c)) {
+        identifier();
     } else {
         System.out.println("Unexpected character: " + c);
     }
-    break;
-    }
+    break;}
 }
 
     private boolean isDigit(char c) {

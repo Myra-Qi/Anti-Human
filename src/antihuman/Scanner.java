@@ -135,7 +135,9 @@ private void number() {
         advance();
     }
 }
-    addToken(TokenType.NUMBER);
+    addToken(TokenType.NUMBER, Double.parseDouble(
+    source.substring(start, current)
+));
 }
 
 

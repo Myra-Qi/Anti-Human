@@ -61,6 +61,11 @@ List<Token> scanTokens() {
     tokens.add(new Token(type, text, null, line));
 }
 
+    private void addToken(TokenType type, Object literal) {
+    String text = source.substring(start, current);
+    tokens.add(new Token(type, text, literal, line));
+}
+
     private void scanToken() {
     char c = advance();
 

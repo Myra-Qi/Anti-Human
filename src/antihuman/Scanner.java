@@ -144,6 +144,26 @@ private void number() {
 }
 
 
+private void string() {
+    while (peek() != '"' && !isAtEnd()) {
+        if (peek() == '\n') {
+            line++;
+        }
+        advance();
+    }
+
+    if (isAtEnd()) {
+        System.out.println("Unterminated string.");
+        return;
+    }
+
+    advance();
+
+    String value = source.substring(start + 1, current - 1);
+    addToken(TokenType.STRING, value);
+}
+
+
 private boolean isAlpha(char c) {
     return (c >= 'a' && c <= 'z')
         || (c >= 'A' && c <= 'Z')

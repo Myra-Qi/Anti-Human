@@ -107,6 +107,9 @@ List<Token> scanTokens() {
         case '\n':
             line++;
             break;
+            case '"':
+        string();
+        break;
             
     default:
     if (isDigit(c)) {

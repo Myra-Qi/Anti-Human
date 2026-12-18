@@ -2,6 +2,7 @@ package antihuman;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class Scanner {
    private final String source;
@@ -175,7 +176,26 @@ private void identifier() {
         advance();
     }
 
-    addToken(TokenType.IDENTIFIER);
+    String text = source.substring(start, current);
+    TokenType type = keywords.get(text);
+
+    if (type == null) {
+        type = TokenType.IDENTIFIER;
+    }
+
+    addToken(type);
 }
 
+private static final Map<String, TokenType> keywords = Map.of(
+    "let", TokenType.LET,
+    "if", TokenType.IF,
+    "else", TokenType.ELSE,
+    "while", TokenType.WHILE,
+    "TRUE", TokenType.TRUE,
+    "FALSE", TokenType.FALSE,
+    "null", TokenType.NULL,
+    "输出", TokenType.OUTPUT,
+    "그리고", TokenType.AND,
+    "또는", TokenType.OR
+);
 }

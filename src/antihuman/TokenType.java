@@ -1,6 +1,8 @@
 
 package antihuman;
 
+import java.util.Map;
+
 public enum TokenType {
 
     // Single-character tokens

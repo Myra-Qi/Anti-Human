@@ -70,7 +70,7 @@ List<Token> scanTokens() {
 }
 
     private void scanToken() {
-    char c = advance();
+    int c = advance();
 
     switch (c) {
         case '(':

@@ -170,19 +170,24 @@ private boolean isAlpha(int c) {
 }
 
 private void identifier() {
-    while (isAlpha(peek()) || isDigit(peek())) {
+    while (isAtEnd()){
+        int c = peekCodePoint();
+
+        if(!Character.isUnicodeIdentifierPart(c)){
+            break;
+        }
         advance();
     }
+}
 
-    String text = source.substring(start, current);
-    TokenType type = keywords.get(text);
+String text = source.substring(start,current);
+TokenType type = keywords.get(text);
 
-    if (type == null) {
+if (type == null) {
         type = TokenType.IDENTIFIER;
     }
 
     addToken(type);
-}
 
 private static final Map<String, TokenType> keywords = Map.of(
     "let", TokenType.LET,
@@ -196,4 +201,8 @@ private static final Map<String, TokenType> keywords = Map.of(
     "그리고", TokenType.AND,
     "또는", TokenType.OR
 );
+
+private int peekCodePoint() {
+    return source.codePointAt(current);
 }
+};

@@ -32,8 +32,10 @@ List<Token> scanTokens() {
     }
 
 
-    private char advance() {
-    return source.charAt(current++);
+    private int advance(){
+        int c = source.codePointAt(current);
+        current += Character.charCount(c);
+        return c;
 }
 
 

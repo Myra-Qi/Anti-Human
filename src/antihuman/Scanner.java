@@ -73,11 +73,12 @@ List<Token> scanTokens() {
 }
 
     private void scanToken() {
-    if (source.startsWith("🖨️", start)) {
-    current = start + "🖨️".length();
-    addToken(TokenType.OUTPUT);
-    return;
-}
+    if (source.startsWith("🖨️", current)) {
+        current += "🖨️".length();
+        addToken(TokenType.OUTPUT);
+        return;
+    }
+
     int c = advance();
 
     switch (c) {

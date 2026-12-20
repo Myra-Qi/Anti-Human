@@ -188,7 +188,6 @@ private void identifier() {
         }
         advance();
     }
-}
 
 String text = source.substring(start,current);
 TokenType type = keywords.get(text);{
@@ -198,6 +197,7 @@ if (type == null) {
     }
 
     addToken(type);}
+}
 
 private static final Map<String, TokenType> keywords = Map.of(
     "let", TokenType.LET,

@@ -1,4 +1,4 @@
-package antihuman;
+ package antihuman;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,15 +39,18 @@ List<Token> scanTokens() {
 }
 
 
-    private char peek() {
+    private int peek() {
     if (isAtEnd()) return '\0';
-    return source.charAt(current);
+    return source.codePointAt(current);
 }
 
    
-    private char peekNext() {
-    if (current + 1 >= source.length()) return '\0';
-    return source.charAt(current + 1);
+    private int peekNext() {
+    int next = current + Character.charCount(peek());
+
+    if (next >= source.length()) return '\0';
+
+    return source.codePointAt(next);
 }
 
 
@@ -70,6 +73,11 @@ List<Token> scanTokens() {
 }
 
     private void scanToken() {
+    if (source.startsWith("🖨️", start)) {
+    current = start + "🖨️".length();
+    addToken(TokenType.OUTPUT);
+    return;
+}
     int c = advance();
 
     switch (c) {
@@ -125,7 +133,7 @@ List<Token> scanTokens() {
     break;}
 }
 
-    private boolean isDigit(char c) {
+    private boolean isDigit(int c) {
     return c >= '0' && c <= '9';
 }
 
@@ -172,7 +180,7 @@ private boolean isAlpha(int c) {
 }
 
 private void identifier() {
-    while (isAtEnd()){
+    while (!isAtEnd()){
         int c = peekCodePoint();
 
         if(!Character.isUnicodeIdentifierPart(c)){
@@ -199,7 +207,7 @@ private static final Map<String, TokenType> keywords = Map.of(
     "TRUE", TokenType.TRUE,
     "FALSE", TokenType.FALSE,
     "null", TokenType.NULL,
-    "输出", TokenType.OUTPUT,
+    "🖨️", TokenType.OUTPUT,
     "그리고", TokenType.AND,
     "또는", TokenType.OR
 );

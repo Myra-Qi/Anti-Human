@@ -83,6 +83,31 @@ The language intentionally uses multiple languages.
 
 Reserved keywords cannot be used as identifiers.
 
+### 3.4 Keyword Aliases
+
+Anti-Human supports multiple aliases for the same language keyword.
+
+Different aliases represent identical semantics and are mapped to the same internal token type.
+
+For example:
+
+| Alias | Token Type |
+|---|---|
+| `输出` | OUTPUT |
+| `🖨️` | OUTPUT |
+| `그리고` | AND |
+| `AND` | AND |
+| `또는` | OR |
+| `OR` | OR |
+
+All aliases are case-sensitive.
+
+Aliases are recognized by the lexer and normalized into their corresponding token types before parsing.
+
+The parser and interpreter operate on token types rather than individual keyword spellings.
+
+Reserved aliases cannot be used as identifiers.
+
 ## 4. Data Types
 
 Initial built-in types:

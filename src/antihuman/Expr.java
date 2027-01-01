@@ -22,5 +22,23 @@ public abstract class Expr {
     public static class Unary extends Expr {
         final Token operator;
         final Expr right;
+
+        public Unary(Token operator, Expr right) {
+            this.operator = operator;
+            this.right = right;
+        }
+    }
+
+    public static class Binary extends Expr {
+        final Expr left;
+        final Token operator;
+        final Expr right;
+
+        public Binary(Expr left, Token operator, Expr right) {
+            this.left = left;
+            this.operator = operator;
+            this.right = right;
+        }
+
     }
 }

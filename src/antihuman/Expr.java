@@ -18,4 +18,9 @@ public abstract class Expr {
             this.expression = expression;
         }
     }
+
+    public static class Unary extends Expr {
+        final Token operator;
+        final Expr right;
+    }
 }

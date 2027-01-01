@@ -83,6 +83,11 @@ The language intentionally uses multiple languages.
 
 Reserved keywords cannot be used as identifiers.
 
+Keyword Capitalization Rule
+- Keywords must contain at least one uppercase and one lowercase letter.
+- All-lowercase, all-uppercase, and PascalCase forms are invalid.
+- Identifiers remain case-sensitive.
+
 ### 3.4 Keyword Aliases
 
 Anti-Human supports multiple aliases for the same language keyword.
